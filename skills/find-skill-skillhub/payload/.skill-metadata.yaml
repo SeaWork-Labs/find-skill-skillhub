@@ -1,0 +1,55 @@
+examples:
+  - id: find-skill-by-scenario
+    title:
+      zh: 按场景找现成技能
+      en: Find an existing skill for a scenario
+    description:
+      zh: 用自然语言描述需求，在 SkillHub 分词搜索并推荐 3~5 个匹配技能
+      en: Describe a need in natural language and get 3~5 matched skill recommendations
+    prompt:
+      zh: |-
+        帮我找个能{{场景描述，如：批量处理 PDF/自动写周报}}的技能，
+        在 SkillHub 上搜一下有没有现成的，给我推荐最合适的几个并说明理由。
+      en: |-
+        Find me an existing skill on SkillHub for {{scenario}}, e.g. batch PDF processing
+        or automatic weekly reports. Recommend the best 3~5 matches with reasons.
+  - id: browse-by-category
+    title:
+      zh: 按分类浏览技能库
+      en: Browse skills by category
+    description:
+      zh: 按一级标签（办公效率/数据分析等 12 类）浏览 SkillHub 热门技能
+      en: Browse hot SkillHub skills filtered by one of the 12 first-level categories
+    prompt:
+      zh: |-
+        按分类看技能：{{一级分类，如：办公效率/数据分析/IT 运维与安全}}，
+        列出这个分类下最热门的技能。
+      en: |-
+        Show skills by category {{category, e.g. office efficiency / data analysis}},
+        listing the most popular ones in that category.
+  - id: recommend-for-need
+    title:
+      zh: 判断需求有无现成技能
+      en: Check if a ready-made skill exists
+    description:
+      zh: 先搜现成技能再决定是否自建，避免重复造轮子
+      en: Search for an existing skill before building one from scratch
+    prompt:
+      zh: |-
+        这个需求有现成技能吗：{{需求描述}}？先在 SkillHub 上搜一圈，
+        有就推荐给我，没有再告诉我可能要自己做。
+      en: |-
+        Is there an existing skill for {{need}}? Search SkillHub first and recommend
+        matches; only tell me to build my own if nothing fits.
+  - id: install-picked-skill
+    title:
+      zh: 安装选定的技能
+      en: Install the picked skill
+    description:
+      zh: 推荐列表选定后一键安装到当前 Agent 的 skills 目录
+      en: One-click install of the user-picked skill into the current Agent skills dir
+    prompt:
+      zh: |-
+        安装第 {{N}} 个技能，装到当前 Agent 的 skills 目录。
+      en: |-
+        Install skill No. {{N}} into the current Agent's skills directory.
